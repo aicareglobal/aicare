@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>aiCare - Tecnologia para você e para sua empresa</title>
+<meta name="description" content="A aiCare cuida da tecnologia da sua empresa em mais de 170 países: compra, onboarding, offboarding, armazenagem, apagamento de dados e descarte de TI.">
+<link rel="canonical" href="https://aicare.global/">
+<meta name="theme-color" content="#0D1F6E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="aiCare">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://aicare.global/">
+<meta property="og:title" content="aiCare - Tecnologia em escala global">
+<meta property="og:description" content="Soluções completas de tecnologia para empresas, com presença em mais de 170 países.">
+<meta property="og:image" content="https://aicare.global/assets/imagens/geral/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="aiCare - Tecnologia em escala global">
+<meta name="twitter:description" content="Soluções completas de tecnologia para empresas, com presença em mais de 170 países.">
+<meta name="twitter:image" content="https://aicare.global/assets/imagens/geral/compartilhar.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "@id": "https://aicare.global/#empresa",
+ "name": "aiCare",
+ "legalName": "aiCare – Negócios & Tecnologia Comercial Ltda.",
+ "taxID": "41.630.048/0001-60",
+ "url": "https://aicare.global/",
+ "logo": "https://aicare.global/apple-touch-icon.png",
+ "image": "https://aicare.global/assets/imagens/geral/compartilhar.jpg",
+ "description": "A aiCare cuida da tecnologia da sua empresa em mais de 170 países: compra, onboarding, offboarding, armazenagem, apagamento de dados e descarte de TI.",
+ "email": "cotacao@aicaresp.com.br",
+ "telephone": "+55-11-5575-4097",
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "Rua Domingos de Morais, 287",
+  "addressLocality": "São Paulo",
+  "addressRegion": "SP",
+  "postalCode": "04035-000",
+  "addressCountry": "BR"
+ },
+ "contactPoint": [
+  {
+   "@type": "ContactPoint",
+   "contactType": "sales",
+   "telephone": "+55-11-97345-4535",
+   "email": "cotacao@aicaresp.com.br",
+   "availableLanguage": [
+    "Portuguese",
+    "English",
+    "Spanish"
+   ]
+  }
+ ],
+ "sameAs": [
+  "https://www.instagram.com/aicaresp/",
+  "https://www.linkedin.com/company/aicaresp/",
+  "https://aicaresp.com.br",
+  "https://maps.google.com/?cid=6342076517963936959"
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<!-- Abertura com a logo: uma vez por visita (aba do navegador); não aparece para quem pede "reduzir movimento".
+     O estilo fica aqui no <head> para a abertura cobrir a tela já no primeiro quadro. -->
+<style>
+#intro{display:none}
+.intro-on #intro{display:flex;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;
+  animation:introFalha .5s 7.5s forwards}
+.intro-on body{overflow:hidden;animation:introRolagem 0s 7.5s forwards}
+.intro-on .hero-wrapper > .hero-nav .hero-logo{visibility:hidden}
+.intro-fundo{position:absolute;inset:0;transition:opacity .9s ease .15s;background:
+  radial-gradient(circle at 1px 1px,rgba(255,255,255,.07) 1px,transparent 1.6px) 0 0/22px 22px,
+  radial-gradient(60% 55% at 50% 50%,#0d1f6e 0%,#060e3d 100%)}
+.intro-logo{position:relative;isolation:isolate;display:flex;align-items:center;padding:.4667em 1.0667em;
+  font:600 clamp(34px,7vw,72px)/normal 'Inter',system-ui,sans-serif;color:#fff;white-space:nowrap;
+  transform-origin:50% 50%;transition:transform 1.1s cubic-bezier(.65,0,.25,1)}
+.intro-logo::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:999px;background:#0D1F6E;
+  box-shadow:0 0 0 1px rgba(255,255,255,.16),0 24px 70px rgba(24,95,165,.5);opacity:0;
+  animation:introAparece .6s 2.3s ease forwards;transition:box-shadow .9s ease}
+.intro-dot{position:relative;flex:none;width:.6em;height:.6em;border-radius:50%;background:#fff;transform:scale(0);
+  animation:introPonto .7s .2s cubic-bezier(.34,1.56,.64,1) forwards}
+.intro-dot::before,.intro-dot::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(96,165,250,.85);opacity:0;
+  animation:introOnda 1.6s .8s cubic-bezier(.2,.7,.3,1) forwards}
+.intro-dot::after{animation-delay:1.3s}
+.intro-txt{display:grid;grid-template-columns:0fr;animation:introTexto 1s 1.5s cubic-bezier(.22,1,.36,1) forwards}
+.intro-txt>span{overflow:hidden;min-width:0;padding-left:.5333em;opacity:0;animation:introAparece .7s 1.6s ease forwards}
+.intro-saindo .intro-fundo{opacity:0}
+.intro-saindo .intro-logo::before{box-shadow:none}
+.intro-rapido{transition:opacity .35s ease;opacity:0}
+@keyframes introPonto{to{transform:scale(1)}}
+@keyframes introOnda{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(9)}}
+@keyframes introTexto{to{grid-template-columns:1fr}}
+@keyframes introAparece{to{opacity:1}}
+@keyframes introFalha{to{opacity:0;visibility:hidden}}
+@keyframes introRolagem{to{overflow:visible}}
+</style>
+<script>
+(function(){
+  try{
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (sessionStorage.getItem('aicare_intro')) return;
+    sessionStorage.setItem('aicare_intro','1');
+  }catch(e){}
+  document.documentElement.classList.add('intro-on');
+})();
+</script>
+</head>
+<body>
+
+<div id="intro" aria-hidden="true">
+  <div class="intro-fundo"></div>
+  <div class="intro-logo"><span class="intro-dot"></span><span class="intro-txt"><span>aiCare</span></span></div>
+</div>
+
+<div class="hero-wrapper hero-cine">
+  <video id="heroVideo" class="hero-video hero-photo" autoplay muted loop playsinline preload="auto" poster="assets/imagens/geral/hero-fundo.webp" aria-hidden="true">
+    <source src="assets/videos/hero-fundo.mp4" type="video/mp4">
+  </video>
+  <div class="hero-video-scrim" aria-hidden="true"></div>
+  <canvas id="bgCanvas"></canvas>
+  <div class="hero-orbits" aria-hidden="true">
+    <span class="hglow hglow-warm"></span>
+    <span class="hglow hglow-cool"></span>
+    <span class="orbit orbit-l o1"></span>
+    <span class="orbit orbit-l o2"></span>
+    <span class="orbit orbit-l o3"></span>
+    <span class="orbit orbit-r o1"></span>
+    <span class="orbit orbit-r o2"></span>
+    <span class="orbit orbit-r o3"></span>
+  </div>
+  <div class="hero-noise"></div>
+  <nav class="hero-nav" style="flex-direction:row-reverse">
+    <div class="nav-left">
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="pt" aria-label="Português" title="Português"><img class="lang-flag" src="assets/imagens/bandeiras/br.svg" alt="Português" width="22" height="16"></button>
+        <button class="lang-btn" data-lang="en" aria-label="English" title="English"><img class="lang-flag" src="assets/imagens/bandeiras/us.svg" alt="English" width="22" height="16"></button>
+        <button class="lang-btn" data-lang="es" aria-label="Español" title="Español"><img class="lang-flag" src="assets/imagens/bandeiras/es.svg" alt="Español" width="22" height="16"></button>
+      </div>
+      <button class="hero-menu-btn" id="menuBtn" aria-label="Menu"><i class="ti ti-menu-2"></i></button>
+    </div>
+    <a class="hero-logo" href="index.html" aria-label="aiCare, voltar ao início do site"><span class="hero-logo-dot"></span>aiCare</a>
+  </nav>
+  <nav class="hero-nav-right">
+
+  <div class="hero-main">
+    <div class="hero-col-text">
+      <h1 class="hero-title" id="heroTitle" data-i18n="title"></h1>
+      <p class="hero-subtitle" data-i18n="subtitle">Conectamos empresas a soluções completas de tecnologia globalmente e oferecemos uma experiência Apple personalizada para você.</p>
+
+      <div class="hero-cta-row">
+        <a class="hero-cta-choice outline" href="#produtos" data-target-tab="emp" data-i18n="ctaEmp"><i class="ti ti-building"></i> Empresa</a>
+        <a class="hero-cta-choice outline" id="linkPessoaFisica" href="https://aicaresp.com.br" target="_blank" rel="noopener" data-i18n="ctaPf"><i class="ti ti-user"></i> Pessoa Física</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num" data-target="7" data-suffix="+">0</div><div class="stat-label" data-i18n="stat1">Anos</div></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><div class="stat-num" data-target="10" data-suffix="k+">0</div><div class="stat-label" data-i18n="stat2">Clientes</div></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><div class="stat-num" data-target="170" data-suffix="+">0</div><div class="stat-label" data-i18n="stat3">Países</div></div>
+      </div>
+    </div>
+
+    <div class="hero-col-stage">
+      <div class="holo-net" id="holoNet">
+        <div class="holo-worldmap" id="holoWorldmap" aria-hidden="true"></div>
+        <svg class="holo-links" id="holoLinks" aria-hidden="true"></svg>
+        <div class="holo-nodes" id="holoNodes"></div>
+
+        <div class="holo-center">
+          <div class="holo-scene" id="holoScene">
+            <div class="holo-nb" id="holoNb">
+              <div class="ipad-body">
+                <span class="ipad-cam"></span>
+                <div class="ipad-screen">
+                  <div class="nb-screen-ui">
+                    <span class="nbu-logo"><span class="nbu-dot"></span>aiCare</span>
+                    <span class="nbu-bar b1"></span>
+                    <span class="nbu-bar b2"></span>
+                    <span class="nbu-bar b3"></span>
+                    <span class="nbu-check"><i class="ti ti-check"></i></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="holo-projector" aria-hidden="true">
+              <span class="proj-disc"></span>
+              <span class="proj-ring r1"></span>
+              <span class="proj-ring r2"></span>
+            </div>
+            <div class="holo-particles" id="holoParticles" aria-hidden="true"></div>
+            <div class="holo-cert" id="holoCert" aria-hidden="true"><i class="ti ti-certificate-2"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="holo-panel" id="holoPanel">
+        <div class="hp-ic"><i class="ti ti-world-search" id="hpIcon"></i></div>
+        <div class="hp-tx">
+          <span class="hp-eyebrow" id="hpEyebrow" data-t="hpEyebrow">Serviço em destaque</span>
+          <span class="hp-name" id="hpName">Global IT Procurement</span>
+          <span class="hp-desc" id="hpDesc">Sourcing internacional e multimarcas.</span>
+        </div>
+      </div>
+
+      <div class="holo-finale" id="holoFinale">One partner. Every stage of your IT asset lifecycle.</div>
+    </div>
+  </div>
+
+  <div class="hero-features">
+    <div class="hf-card">
+      <div class="hf-ic"><i class="ti ti-world"></i></div>
+      <div class="hf-tx"><b data-t="hf1Title">Atuação Global</b><span data-t="hf1Desc">Presença em mais de 170 países.</span></div>
+    </div>
+    <div class="hf-card">
+      <div class="hf-ic"><i class="ti ti-shield-check"></i></div>
+      <div class="hf-tx"><b data-t="hf2Title">Segurança Certificada</b><span data-t="hf2Desc">Processos auditáveis e certificados.</span></div>
+    </div>
+    <div class="hf-card">
+      <div class="hf-ic"><i class="ti ti-recycle"></i></div>
+      <div class="hf-tx"><b data-t="hf3Title">Economia Circular</b><span data-t="hf3Desc">Reparo, reutilização e descarte responsável.</span></div>
+    </div>
+    <div class="hf-card">
+      <div class="hf-ic"><i class="ti ti-bolt"></i></div>
+      <div class="hf-tx"><b data-t="hf4Title">Tecnologia Especializada</b><span data-t="hf4Desc">Especialistas em todo o ciclo de vida dos dispositivos.</span></div>
+    </div>
+  </div>
+
+  <div class="hero-brands">
+    <p class="hero-brands-label">Empresas que confiam na aiCare</p>
+    <div class="brand-carousel-wrap">
+      <!-- Lista das marcas uma vez, repetida logo abaixo exatamente igual: a faixa anda meia largura e recomeça sem pulo. -->
+      <div class="brand-track">
+        <div class="brand-item brand-item-logo"><img src="assets/imagens/marcas/tecspal.webp" alt="Tecspal"></div>
+        <div class="brand-item brand-item-logo"><img src="assets/imagens/marcas/farmarcas.webp" alt="Farmarcas"></div>
+        <div class="brand-item brand-item-logo"><img src="assets/imagens/marcas/vivara.webp" alt="Vivara"></div>
+        <div class="brand-item brand-item-logo"><img src="assets/imagens/marcas/rolex.webp" alt="Rolex"></div>
+        <div class="brand-item brand-item-logo"><img src="assets/imagens/marcas/allugg.webp" alt="Allugg"></div>
+        <div class="brand-item brand-item-logo"><img src="assets/imagens/marcas/firstplug.webp" alt="FirstPlug"></div>
+        <div class="brand-item brand-item-logo"><img src="assets/imagens/marcas/banco-daycoval.webp" alt="Banco Daycoval"></div>
+        <div class="brand-item brand-item-logo"><img src="assets/imagens/marcas/approve.webp" alt="Approve"></div>
+        <div class="brand-item brand-item-logo"><img src="assets/imagens/marcas/jcdecaux.webp" alt="JCDecaux"></div>
+        <div class="brand-item brand-item-logo"><img src="assets/imagens/marcas/30-praum.webp" alt="30 Praum"></div>
+        <div class="brand-item brand-item-logo"><img src="assets/imagens/marcas/playhub.webp" alt="PlayHub"></div>
+        <div class="brand-item brand-item-logo" style="background:#0d1220;border-color:rgba(255,255,255,.85)"><img src="assets/imagens/marcas/mipe-supply.webp" alt="Mipe Supply"></div>
+        <div class="brand-item brand-item-logo"><img src="assets/imagens/marcas/movado.webp" alt="Movado Group"></div>
+        <div class="brand-item brand-item-logo"><img src="assets/imagens/marcas/vila-das-frutas.webp" alt="Vila das Frutas"></div>
+        <div class="brand-item brand-item-logo"><img src="assets/imagens/marcas/g4-educacao.webp" alt="G4 Educação"></div>
+        <div class="brand-item brand-item-logo" aria-hidden="true"><img src="assets/imagens/marcas/tecspal.webp" alt=""></div>
+        <div class="brand-item brand-item-logo" aria-hidden="true"><img src="assets/imagens/marcas/farmarcas.webp" alt=""></div>
+        <div class="brand-item brand-item-logo" aria-hidden="true"><img src="assets/imagens/marcas/vivara.webp" alt=""></div>
+        <div class="brand-item brand-item-logo" aria-hidden="true"><img src="assets/imagens/marcas/rolex.webp" alt=""></div>
+        <div class="brand-item brand-item-logo" aria-hidden="true"><img src="assets/imagens/marcas/allugg.webp" alt=""></div>
+        <div class="brand-item brand-item-logo" aria-hidden="true"><img src="assets/imagens/marcas/firstplug.webp" alt=""></div>
+        <div class="brand-item brand-item-logo" aria-hidden="true"><img src="assets/imagens/marcas/banco-daycoval.webp" alt=""></div>
+        <div class="brand-item brand-item-logo" aria-hidden="true"><img src="assets/imagens/marcas/approve.webp" alt=""></div>
+        <div class="brand-item brand-item-logo" aria-hidden="true"><img src="assets/imagens/marcas/jcdecaux.webp" alt=""></div>
+        <div class="brand-item brand-item-logo" aria-hidden="true"><img src="assets/imagens/marcas/30-praum.webp" alt=""></div>
+        <div class="brand-item brand-item-logo" aria-hidden="true"><img src="assets/imagens/marcas/playhub.webp" alt=""></div>
+        <div class="brand-item brand-item-logo" style="background:#0d1220;border-color:rgba(255,255,255,.85)" aria-hidden="true"><img src="assets/imagens/marcas/mipe-supply.webp" alt=""></div>
+        <div class="brand-item brand-item-logo" aria-hidden="true"><img src="assets/imagens/marcas/movado.webp" alt=""></div>
+        <div class="brand-item brand-item-logo" aria-hidden="true"><img src="assets/imagens/marcas/vila-das-frutas.webp" alt=""></div>
+        <div class="brand-item brand-item-logo" aria-hidden="true"><img src="assets/imagens/marcas/g4-educacao.webp" alt=""></div>
+      </div>
+    </div>
+  </div>
+
+  <a class="scroll-cue" id="scrollCue" href="#produtos" aria-label="Rolar para baixo">
+    <span class="scroll-mouse"></span>
+    Role para explorar
+  </a>
+</div>
+
+<div class="nav-overlay" id="navOverlay"></div>
+<div class="site-nav-panel" id="navPanel">
+  <button type="button" class="site-nav-close" id="navClose" aria-label="Fechar menu"><i class="ti ti-x" aria-hidden="true"></i></button>
+  <a href="#produtos"><i class="ti ti-device-mobile"></i> <span data-t="navProducts">Produtos</span></a>
+  <a href="#quem-somos"><i class="ti ti-users"></i> <span data-t="navAbout">Quem somos</span></a>
+  <a href="#como-funciona"><i class="ti ti-list-numbers"></i> <span data-t="navHow">Como funciona</span></a>
+  <a href="#depoimentos"><i class="ti ti-star"></i> <span data-t="navReviews">Depoimentos</span></a>
+  <a href="#faq"><i class="ti ti-help-circle"></i> <span data-t="navFaq">Perguntas frequentes</span></a>
+  <a href="#contato"><i class="ti ti-brand-whatsapp"></i> <span data-t="navContact">Falar com especialista</span></a>
+</div>
+
+<div class="b2" id="produtos">
+  <div class="section">
+
+    <div class="b2-intro reveal">
+      <p class="eyebrow" id="b2Eyebrow">Produtos &amp; Soluções</p>
+      <h2 class="section-title" id="b2Title">A linha completa de produtos Apple, para você e para sua empresa.</h2>
+      <a class="b2-cta-link" href="https://wa.me/5511973454535" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i> <span id="b2Link">Conheça nossos produtos</span></a>
+    </div>
+
+    <!-- PAINEL - EMPRESAS -->
+    <div class="content-panel visible" id="panel-emp">
+      <p class="section-sub" data-t="empSub">Da aquisição ao fim do ciclo, cuidamos de toda a operação de tecnologia da sua empresa.</p>
+
+      <div class="emp-numbers">
+        <div class="emp-num-card reveal"><div class="num">7+</div><div class="num-label" data-t="empNum1Label">de experiência</div></div>
+        <div class="emp-num-card reveal"><div class="num">10k+</div><div class="num-label" data-t="empNum2Label">profissionais equipados</div></div>
+        <div class="emp-num-card reveal"><div class="num">170+</div><div class="num-label" data-t="empNum3Label">países atendidos</div></div>
+      </div>
+
+      <div class="emp-cta-block reveal">
+        <p class="emp-cta-label" data-t="empCtaLabel">Fale com nossa equipe B2B</p>
+        <p class="emp-cta-title" data-t="empCtaTitle">Sua operação é única. Nossa solução também.</p>
+        <p class="emp-cta-desc" data-t="empCtaDesc">Transformamos desafios complexos em uma solução simples e centralizada, alinhada às necessidades da sua empresa.</p>
+        <a class="emp-cta-btn" href="https://wa.me/5511973454535" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i> <span data-t="empCtaBtn">Converse com o time aiCare</span></a>
+      </div>
+
+      <div class="emp-svc-head">
+        <p class="emp-differentials-title" data-t="empSvcHead">O que fazemos pela sua empresa</p>
+        <div class="emp-svc-nav">
+          <span class="emp-svc-count" id="empSvcCount">01 / 06</span>
+          <button class="emp-svc-arrow" data-dir="-1" aria-label="Anterior"><i class="ti ti-chevron-left"></i></button>
+          <button class="emp-svc-arrow" data-dir="1" aria-label="Próximo"><i class="ti ti-chevron-right"></i></button>
+        </div>
+      </div>
+      <div class="emp-svc-stage" id="empSvcStage">
+      <div class="svc-ambient" id="svcAmbient" aria-hidden="true"></div>
+      <div class="emp-svc-carousel svc-3d" id="empSvcCarousel" tabindex="0" aria-roledescription="carrossel">
+        <div class="emp-svc-track" id="empSvcTrack">
+          <div class="emp-svc-card is-active">
+            <div class="emp-svc-photo"><video-slot locked id="svcVideo1v2" src="assets/videos/servico-procurement.mp4" placeholder="Arraste um vídeo de compras / equipe" style="position:absolute;inset:0;width:100%;height:100%;color:#fff"></video-slot></div>
+            <div class="emp-svc-body">
+              <div class="emp-svc-icon"><i class="ti ti-world"></i></div>
+              <div class="emp-svc-title" data-t="svc1Title">Procurement Global de TI</div>
+              <div class="emp-svc-desc" data-t="svc1Desc">Sua necessidade define o que buscamos. Ampliamos as possibilidades de aquisição com sourcing global, oferecendo as melhores opções em tecnologia com previsibilidade de custos, prazos e disponibilidade.</div>
+            </div>
+          </div>
+          <div class="emp-svc-card">
+            <div class="emp-svc-photo"><video-slot locked id="svcVideo2v2" src="assets/videos/servico-onboarding.mp4" placeholder="Arraste um vídeo do kit de onboarding" style="position:absolute;inset:0;width:100%;height:100%;color:#fff"></video-slot></div>
+            <div class="emp-svc-body">
+              <div class="emp-svc-icon"><i class="ti ti-user-check"></i></div>
+              <div class="emp-svc-title" data-t="svc2Title">Onboarding Global</div>
+              <div class="emp-svc-desc" data-t="svc2Desc">Da preparação do equipamento à experiência de entrega, cuidamos de cada detalhe para que cada profissional tenha tudo pronto e se conecte à sua empresa desde o primeiro dia, onde estiver.</div>
+            </div>
+          </div>
+          <div class="emp-svc-card">
+            <div class="emp-svc-photo"><video-slot locked id="svcVideo3v2" src="assets/videos/servico-offboarding-v2.mp4" placeholder="Arraste um vídeo de logística" style="position:absolute;inset:0;width:100%;height:100%;color:#fff"></video-slot></div>
+            <div class="emp-svc-body">
+              <div class="emp-svc-icon"><i class="ti ti-logout"></i></div>
+              <div class="emp-svc-title" data-t="svc3Title">Offboarding &amp; Logística Reversa</div>
+              <div class="emp-svc-desc" data-t="svc3Desc">Cuidamos de todo o processo de retorno dos equipamentos, do contato e coleta à logística reversa, preparando cada ativo para o seu próximo ciclo.</div>
+            </div>
+          </div>
+          <div class="emp-svc-card">
+            <div class="emp-svc-photo"><video-slot locked id="svcVideo4v2" src="assets/videos/servico-storage.mp4" placeholder="Arraste um vídeo do armazém / estoque" style="position:absolute;inset:0;width:100%;height:100%;color:#fff"></video-slot></div>
+            <div class="emp-svc-body">
+              <div class="emp-svc-icon"><i class="ti ti-building-warehouse"></i></div>
+              <div class="emp-svc-title" data-t="svc4Title">Storage e Gestão de Ativos</div>
+              <div class="emp-svc-desc" data-t="svc4Desc">Armazenamos e gerenciamos seus equipamentos com segurança e controle, mantendo cada ativo identificado e pronto para voltar à operação quando necessário.</div>
+            </div>
+          </div>
+          <div class="emp-svc-card">
+            <div class="emp-svc-photo"><video-slot locked id="svcVideo5v2" src="assets/videos/servico-apagamento.mp4" placeholder="Arraste um vídeo de data center" style="position:absolute;inset:0;width:100%;height:100%;color:#fff"></video-slot></div>
+            <div class="emp-svc-body">
+              <div class="emp-svc-icon"><i class="ti ti-shield-lock"></i></div>
+              <div class="emp-svc-title" data-t="svc5Title">Apagamento Seguro de Dados</div>
+              <div class="emp-svc-desc" data-t="svc5Desc">Realizamos o apagamento e a eliminação segura das informações antes que o equipamento seja reaproveitado, devolvido ou destinado ao descarte, com documentação adequada para auditoria e conformidade.</div>
+            </div>
+          </div>
+          <div class="emp-svc-card">
+            <div class="emp-svc-photo"><video-slot locked id="svcVideo6v2" src="assets/videos/servico-descarte.mp4" placeholder="Arraste um vídeo de reciclagem / ESG" style="position:absolute;inset:0;width:100%;height:100%;color:#fff"></video-slot></div>
+            <div class="emp-svc-body">
+              <div class="emp-svc-icon"><i class="ti ti-leaf"></i></div>
+              <div class="emp-svc-title" data-t="svc6Title">Descarte Sustentável</div>
+              <div class="emp-svc-desc" data-t="svc6Desc">Damos um destino responsável à tecnologia, conduzindo o fim do ciclo de cada equipamento de forma consciente, com a certificação do processo e contribuindo para uma operação de tecnologia mais sustentável.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="svc-side-arrow svc-side-prev" type="button" data-svc="prev" aria-label="Anterior"><i class="ti ti-chevron-left"></i></button>
+      <button class="svc-side-arrow svc-side-next" type="button" data-svc="next" aria-label="Próximo"><i class="ti ti-chevron-right"></i></button>
+      <div class="svc-bar" id="svcBar">
+        <div class="svc-bar-dots" id="svcBarDots"></div>
+        <span hidden><span id="svcBarThumb"></span><span id="svcBarTitle"></span><span id="empSvcCount"></span><span id="svcBarProgress"></span><button type="button" data-svc="play"></button></span>
+      </div>
+    </div>
+
+      <!-- Faixas de foto de cada tópico: assets/imagens/por-que/ (referências da Dandara, 2200×350 reduzidas para 880×140) -->
+      <p class="emp-differentials-title" data-t="empDiffTitle">Por que a aiCare para a sua empresa</p>
+      <div class="emp-differentials">
+        <div class="emp-diff-card reveal"><div class="diff-photo diff-foto"><img src="assets/imagens/por-que/faixa-parceiro.webp" alt="" width="880" height="140" loading="lazy" decoding="async"></div><div class="diff-card-body"><i class="ti ti-globe"></i><div class="diff-title" data-t="diff1Title">Um parceiro para toda a sua operação</div><div class="diff-desc" data-t="diff1Desc">Centralize sua operação de tecnologia com a aiCare e tenha mais agilidade, controle e eficiência, enquanto sua equipe direciona esforços para outras prioridades do negócio.</div></div></div>
+        <div class="emp-diff-card reveal"><div class="diff-photo diff-foto"><img src="assets/imagens/por-que/faixa-solucoes.webp" alt="" width="880" height="140" loading="lazy" decoding="async"></div><div class="diff-card-body"><i class="ti ti-file-certificate"></i><div class="diff-title" data-t="diff2Title">Soluções construídas para a sua realidade</div><div class="diff-desc" data-t="diff2Desc">Cada operação tem suas particularidades. Unimos tecnologia, serviços e expertise para construir soluções alinhadas aos desafios e objetivos da sua empresa.</div></div></div>
+        <div class="emp-diff-card reveal"><div class="diff-photo diff-foto"><img src="assets/imagens/por-que/faixa-alcance.webp" alt="" width="880" height="140" loading="lazy" decoding="async"></div><div class="diff-card-body"><i class="ti ti-users-group"></i><div class="diff-title" data-t="diff3Title">Alcance para acompanhar o crescimento</div><div class="diff-desc" data-t="diff3Desc">Sua empresa cresce, a aiCare acompanha. Com presença em mais de 170 países, temos a estrutura necessária para acompanhar sua expansão com consistência e eficiência, onde sua empresa precisar.</div></div></div>
+        <div class="emp-diff-card reveal"><div class="diff-photo diff-foto"><img src="assets/imagens/por-que/faixa-suporte.webp" alt="" width="880" height="140" loading="lazy" decoding="async"></div><div class="diff-card-body"><i class="ti ti-headset"></i><div class="diff-title" data-t="diff5Title">Suporte de TI</div><div class="diff-desc" data-t="diff5Desc">Suporte técnico para manter sua operação em movimento, com atendimento especializado para solucionar demandas e reduzir impactos no dia a dia da sua empresa.</div></div></div>
+        <div class="emp-diff-card reveal"><div class="diff-photo diff-foto"><img src="assets/imagens/por-que/faixa-confianca.webp" alt="" width="880" height="140" loading="lazy" decoding="async"></div><div class="diff-card-body"><i class="ti ti-clock"></i><div class="diff-title" data-t="diff4Title">Confiança em cada processo</div><div class="diff-desc" data-t="diff4Desc">Mantemos cada etapa documentada, com certificados e laudos que dão à sua empresa mais transparência, segurança e suporte para auditorias e compliance.</div></div></div>
+      </div>
+
+      <div class="emp-services-list">
+        <p class="emp-differentials-title" data-t="offerTitle">Tudo que oferecemos</p>
+        <div class="chips-marquee">
+          <div class="chips-row">
+            <div class="chips-row-track chips-left">
+              <span class="emp-chip"><i class="ti ti-world"></i> <span data-t="chip1">Procurement de TI</span></span>
+              <span class="emp-chip"><i class="ti ti-arrows-exchange"></i> <span data-t="chip2">Sourcing internacional</span></span>
+              <span class="emp-chip"><i class="ti ti-truck-delivery"></i> <span data-t="chip3">Supply Chain</span></span>
+              <span class="emp-chip"><i class="ti ti-user-check"></i> <span data-t="chip4">Onboarding</span></span>
+              <span class="emp-chip"><i class="ti ti-logout"></i> <span data-t="chip5">Offboarding</span></span>
+              <span class="emp-chip"><i class="ti ti-corner-up-left"></i> <span data-t="chip6">Logística reversa</span></span>
+              <span class="emp-chip"><i class="ti ti-building-warehouse"></i> <span data-t="chip7">Gestão de ativos</span></span>
+              <span class="emp-chip"><i class="ti ti-world"></i> <span data-t="chip1">Procurement de TI</span></span>
+              <span class="emp-chip"><i class="ti ti-arrows-exchange"></i> <span data-t="chip2">Sourcing internacional</span></span>
+              <span class="emp-chip"><i class="ti ti-truck-delivery"></i> <span data-t="chip3">Supply Chain</span></span>
+              <span class="emp-chip"><i class="ti ti-user-check"></i> <span data-t="chip4">Onboarding</span></span>
+              <span class="emp-chip"><i class="ti ti-logout"></i> <span data-t="chip5">Offboarding</span></span>
+              <span class="emp-chip"><i class="ti ti-corner-up-left"></i> <span data-t="chip6">Logística reversa</span></span>
+              <span class="emp-chip"><i class="ti ti-building-warehouse"></i> <span data-t="chip7">Gestão de ativos</span></span>
+            </div>
+          </div>
+          <div class="chips-row">
+            <div class="chips-row-track chips-right">
+              <span class="emp-chip"><i class="ti ti-package"></i> <span data-t="chip8">Storage</span></span>
+              <span class="emp-chip"><i class="ti ti-shield-lock"></i> <span data-t="chip9">Apagamento seguro</span></span>
+              <span class="emp-chip"><i class="ti ti-certificate"></i> <span data-t="chip10">Certificação de dados</span></span>
+              <span class="emp-chip"><i class="ti ti-recycle"></i> <span data-t="chip11">Reciclagem</span></span>
+              <span class="emp-chip"><i class="ti ti-leaf"></i> <span data-t="chip12">Descarte responsável</span></span>
+              <span class="emp-chip"><i class="ti ti-headset"></i> <span data-t="chip13">Suporte operacional</span></span>
+              <span class="emp-chip"><i class="ti ti-globe"></i> <span data-t="chip14">Operações globais</span></span>
+              <span class="emp-chip"><i class="ti ti-package"></i> <span data-t="chip8">Storage</span></span>
+              <span class="emp-chip"><i class="ti ti-shield-lock"></i> <span data-t="chip9">Apagamento seguro</span></span>
+              <span class="emp-chip"><i class="ti ti-certificate"></i> <span data-t="chip10">Certificação de dados</span></span>
+              <span class="emp-chip"><i class="ti ti-recycle"></i> <span data-t="chip11">Reciclagem</span></span>
+              <span class="emp-chip"><i class="ti ti-leaf"></i> <span data-t="chip12">Descarte responsável</span></span>
+              <span class="emp-chip"><i class="ti ti-headset"></i> <span data-t="chip13">Suporte operacional</span></span>
+              <span class="emp-chip"><i class="ti ti-globe"></i> <span data-t="chip14">Operações globais</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="emp-form-section reveal" id="emp-contact-form">
+        <p class="eyebrow" data-t="formEyebrow">Por onde começamos?</p>
+        <p class="emp-form-title" data-t="formTitle">Cada operação é única. Conte-nos sobre a sua.</p>
+        <p class="emp-form-desc" data-t="formDesc">Procurement global, onboarding, offboarding ou uma demanda em uma localidade remota? Sua necessidade define o ponto de partida.</p>
+        <form class="emp-form" id="empContactForm" novalidate>
+          <div class="emp-form-row">
+            <div class="emp-form-field" id="empFormNameField">
+              <label for="empFormName" data-t="formName">Nome *</label>
+              <input type="text" id="empFormName" name="name" autocomplete="name" required>
+              <span class="emp-form-error" id="empFormNameError"></span>
+            </div>
+            <div class="emp-form-field" id="empFormCompanyField">
+              <label for="empFormCompany" data-t="formCompany">Empresa *</label>
+              <input type="text" id="empFormCompany" name="company" autocomplete="organization" required>
+              <span class="emp-form-error" id="empFormCompanyError"></span>
+            </div>
+          </div>
+          <div class="emp-form-row">
+            <div class="emp-form-field" id="empFormPhoneField">
+              <label for="empFormPhone" data-t="formPhone">Telefone / Contato *</label>
+              <input type="tel" id="empFormPhone" name="phone" autocomplete="tel" placeholder="(11) 91234-5678" required>
+              <span class="emp-form-error" id="empFormPhoneError"></span>
+            </div>
+            <div class="emp-form-field" id="empFormEmailField">
+              <label for="empFormEmail" data-t="formEmail">E-mail corporativo *</label>
+              <input type="email" id="empFormEmail" name="email" autocomplete="email" required>
+              <span class="emp-form-error" id="empFormEmailError"></span>
+            </div>
+          </div>
+          <div class="emp-form-row">
+            <div class="emp-form-field" id="empFormRegionField">
+              <label for="empFormRegion" data-t="formRegion">País ou região da operação *</label>
+              <input type="text" id="empFormRegion" name="region" placeholder="Ex: Brasil, LatAm, global" data-t-ph="formRegionPh" required>
+              <span class="emp-form-error" id="empFormRegionError"></span>
+            </div>
+            <div class="emp-form-field" id="empFormServiceField">
+              <label for="empFormService" data-t="formService">Serviço de interesse *</label>
+              <select id="empFormService" name="service" required>
+                <option value="" data-t="formServicePh">Selecione uma opção</option>
+                <option value="Procurement Global" data-t="formOpt1">Procurement Global</option>
+                <option value="Onboarding" data-t="formOpt2">Onboarding</option>
+                <option value="Offboarding" data-t="formOpt3">Offboarding</option>
+                <option value="Logística Reversa" data-t="formOpt4">Logística Reversa</option>
+                <option value="Storage e Gestão de Ativos" data-t="formOpt5">Storage e Gestão de Ativos</option>
+                <option value="Suporte de TI" data-t="formOpt6">Suporte de TI</option>
+                <option value="Configuração de Equipamentos" data-t="formOpt7">Configuração de Equipamentos</option>
+                <option value="Personalização de Kits de Onboarding" data-t="formOpt8">Personalização de Kits de Onboarding</option>
+                <option value="Apagamento Seguro de Dados" data-t="formOpt9">Apagamento Seguro de Dados</option>
+                <option value="Descarte Sustentável" data-t="formOpt10">Descarte Sustentável</option>
+                <option value="Gostaria de uma orientação" data-t="formOpt11">Gostaria de uma orientação</option>
+              </select>
+              <span class="emp-form-error" id="empFormServiceError"></span>
+            </div>
+          </div>
+            <div class="emp-form-field" id="empFormMessageField">
+              <label for="empFormMessage"><span data-t="formMessage">Mensagem</span> <span class="emp-form-optional" data-t="formOptional">(opcional)</span></label>
+              <textarea id="empFormMessage" name="message" rows="5" placeholder="Complemente sua solicitação ou explique alguma necessidade específica" data-t-ph="formMessagePh"></textarea>
+              <span class="emp-form-error" id="empFormMessageError"></span>
+            </div>
+          <!-- campo isca contra robôs: escondido de quem visita; se vier preenchido, a planilha ignora o envio -->
+          <div hidden aria-hidden="true"><label>Não preencha <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button type="submit" class="emp-form-submit" id="empFormSubmit"><i class="ti ti-send"></i> <span id="empFormSubmitText" data-t="formSubmit">Enviar solicitação</span></button>
+          <p class="emp-form-privacidade" data-t-html="formPrivacyHtml">Ao enviar, você concorda com a nossa <a href="politica-de-privacidade.html">política de privacidade</a>.</p>
+          <div class="emp-form-status" id="empFormStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================
+     SIMULAÇÃO DO RESTANTE DO SITE - nível wireframe, só pra mostrar
+     o fluxo e a ordem dos blocos. Conteúdo real vem nos próximos passos.
+     ============================================================ -->
+
+<!-- ============================================================
+     SHOWCASE 3D - bloco pinado estilo Apple (device gira no scroll)
+     O .showcase-device mostra o vídeo assets/videos/experiencia-aicare.mp4 (16:9, sem som, em loop).
+     ============================================================ -->
+
+<section class="showcase" data-audience="emp">
+  <div class="showcase-stage">
+    <div class="showcase-glow"></div>
+    <div class="showcase-deco deco-left" aria-hidden="true"><span class="deco-ring r1"></span><span class="deco-ring r2"></span><span class="deco-ring r3"></span><span class="deco-dot d1"></span><span class="deco-dot d2"></span><span class="deco-dot d3"></span></div>
+    <div class="showcase-deco deco-right" aria-hidden="true"><span class="deco-ring r1"></span><span class="deco-ring r2"></span><span class="deco-ring r3"></span><span class="deco-dot d1"></span><span class="deco-dot d2"></span><span class="deco-dot d3"></span></div>
+    <p class="showcase-eyebrow" data-t="showcaseEyebrow">Experiência aiCare</p>
+    <h2 class="showcase-title" data-anim="rise" data-t-html="showcaseTitleHtml">Tecnologia que gira em torno da sua <span class="accent">operação</span>.</h2>
+    <div class="showcase-device com-video"><video class="showcase-video" data-src="assets/videos/experiencia-aicare.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+    <p class="showcase-sub" data-t="showcaseSub">Uma operação global e completa para cuidar da tecnologia da sua empresa em cada etapa. Da aquisição ao fim do ciclo, a aiCare conecta soluções, serviços e expertise em um só lugar.</p>
+  </div>
+</section>
+
+
+<!-- QUEM SOMOS (movido pra cá, abaixo de Produtos) -->
+<div class="sim-block sim-light" id="quem-somos">
+  <div class="section">
+    <div class="qs-top">
+      <div class="qs-text">
+        <p class="eyebrow" style="color:var(--blue)" data-t="qsEyebrow">Quem somos</p>
+        <h2 class="section-title" id="qsTitle">Conectando você à experiência Apple.</h2>
+        <p class="qs-lead" id="qsLead"></p>
+        <p class="qs-lead qs-lead-2" id="qsLead2"></p>
+        <div class="qs-highlights">
+          <div class="qs-hl"><div class="qs-hl-icon"><i class="ti ti-calendar-heart"></i></div><div><div class="qs-hl-num" id="qsHl1Num">+7 anos</div><div class="qs-hl-label" id="qsHl1Label">de experiência no mercado</div></div></div>
+          <div class="qs-hl"><div class="qs-hl-icon"><i class="ti ti-heart-handshake"></i></div><div><div class="qs-hl-num" id="qsHl2Num">Atendimento humano</div><div class="qs-hl-label" id="qsHl2Label">especializado e sem robô</div></div></div>
+          <div class="qs-hl"><div class="qs-hl-icon"><i class="ti ti-world"></i></div><div><div class="qs-hl-num" id="qsHl3Num">+170 países</div><div class="qs-hl-label" id="qsHl3Label">presença global</div></div></div>
+        </div>
+      </div>
+
+      <!-- ===== VÍDEO PRINCIPAL =====
+           Para usar um vídeo, troque TODO o bloco .qs-media-placeholder abaixo por:
+             <video controls poster="capa.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:inherit"><source src="seu-video.mp4" type="video/mp4"></video>
+           Ou um vídeo do YouTube:
+             <iframe src="https://www.youtube.com/embed/SEU_ID" style="width:100%;height:100%;border:0;border-radius:inherit" allowfullscreen></iframe>
+      -->
+      <div class="qs-main-media">
+        <div class="qs-media-placeholder qs-video qs-media-photo"><img src="assets/imagens/quem-somos/representantes-globais.webp" alt="Equipe aiCare no Web Summit" loading="lazy"></div>
+        <p class="qs-caption qs-caption-main" data-t="qsPhoto1Caption">Representantes Globais</p>
+      </div>
+    </div>
+
+    <!-- ===== GALERIA (em obras) =====
+         Fotos desfocadas ao fundo (assets/imagens/quem-somos/em-obras-*.webp) com o texto "Em obras" por cima.
+         Para colocar uma foto, troque o bloco .qs-soon inteiro por:
+           <div class="qs-media-placeholder qs-media-photo"><img src="assets/imagens/quem-somos/sua-foto.webp" alt="descrição" loading="lazy"></div>
+    -->
+    <div class="qs-gallery" data-stagger>
+      <div class="qs-media-placeholder qs-soon"><img class="qs-soon-foto" src="assets/imagens/quem-somos/em-obras-capacete.webp" alt="" width="594" height="456" loading="lazy" decoding="async"><div class="faixa-obras"><span data-t="qsSoon">Em obras</span></div></div>
+      <div class="qs-media-placeholder qs-soon"><img class="qs-soon-foto" src="assets/imagens/quem-somos/em-obras-escritorio.webp" alt="" width="594" height="456" loading="lazy" decoding="async"><div class="faixa-obras"><span data-t="qsSoon">Em obras</span></div></div>
+      <div class="qs-media-placeholder qs-soon"><img class="qs-soon-foto" src="assets/imagens/quem-somos/em-obras-pintura.webp" alt="" width="594" height="456" loading="lazy" decoding="async"><div class="faixa-obras"><span data-t="qsSoon">Em obras</span></div></div>
+      <div class="qs-media-placeholder qs-soon"><img class="qs-soon-foto" src="assets/imagens/quem-somos/em-obras-projeto.webp" alt="" width="594" height="456" loading="lazy" decoding="async"><div class="faixa-obras"><span data-t="qsSoon">Em obras</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     BANDA FULL-BLEED com imagem + parallax ("mais imagens")
+     Troque o background do .image-band-bg por uma foto real.
+     ============================================================ -->
+<section class="image-band globe-band">
+  <div class="image-band-bg globe-band-bg"></div>
+  <div class="image-band-content globe-grid">
+    <div class="globe-copy">
+      <p class="image-band-eyebrow" data-t="globeEyebrow">Presença global</p>
+      <h2 class="image-band-title" data-anim="rise" data-t="globeTitle">Onde sua empresa estiver, a aiCare está.</h2>
+      <p class="image-band-sub" data-t="globeSub">Fronteiras ou localidades remotas não precisam limitar sua operação. Em mais de 170 países, fazemos a tecnologia chegar onde sua empresa precisa, com o mesmo cuidado em cada entrega.</p>
+      <div class="globe-stat">
+        <span class="globe-stat-num" data-count="170" data-suffix="+">0</span>
+        <span class="globe-stat-label" data-t-html="globeStatLabel">países<br>atendidos</span>
+      </div>
+    </div>
+    <div class="flags-scroll" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<div class="sim-block" id="como-funciona" style="background:linear-gradient(135deg,#0a1652 0%,#060e3d 50%,#0a1652 100%);color:#fff">
+  <div class="section" style="text-align:center">
+    <p class="eyebrow" style="color:var(--blue-light)" data-t="howEyebrow">Como funciona</p>
+    <h2 class="section-title" style="color:#fff" id="cfTitle">Sua operação de TI simplificada em 3 etapas</h2>
+    <p class="cf-intro" id="cfIntro" style="margin-left:auto;margin-right:auto"></p>
+    <div class="cfj" id="cfJourney" data-audience="emp">
+      <div class="cfj-step cfj-s1">
+        <div class="cfj-bubble">
+          <div class="cfj-scene" aria-hidden="true">
+            <svg viewBox="0 0 240 150" class="cfj-svg">
+              <ellipse cx="120" cy="138" rx="96" ry="6" fill="rgba(96,165,250,.12)"/>
+              <g class="cfj-p cfj-p1">
+                <circle cx="48" cy="62" r="13" fill="#c7d7ff"/>
+                <path d="M26 112 v-16 a22 22 0 0 1 44 0 v16 z" fill="#2f6bff"/>
+              </g>
+              <g class="cfj-p cfj-p2">
+                <circle cx="192" cy="62" r="13" fill="#c7d7ff"/>
+                <path d="M170 112 v-16 a22 22 0 0 1 44 0 v16 z" fill="#60a5fa"/>
+              </g>
+              <rect x="64" y="104" width="112" height="7" rx="3.5" fill="#9fb6ff"/>
+              <path d="M80 111 v24 M160 111 v24" stroke="#9fb6ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M104 104 l4 -18 h26 l4 18 z" fill="#1b2f86" stroke="#9fb6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="121" cy="95" r="2.5" fill="#60a5fa"/>
+              <g class="cfj-talk cfj-talk1">
+                <rect x="30" y="14" width="46" height="26" rx="13" fill="#fff"/>
+                <path d="M42 39 l-4 9 l10 -9 z" fill="#fff"/>
+                <circle class="cfj-dot" cx="43" cy="27" r="3" fill="#2f6bff"/>
+                <circle class="cfj-dot" cx="53" cy="27" r="3" fill="#2f6bff"/>
+                <circle class="cfj-dot" cx="63" cy="27" r="3" fill="#2f6bff"/>
+              </g>
+              <g class="cfj-talk cfj-talk2">
+                <rect x="164" y="14" width="46" height="26" rx="13" fill="#2f6bff"/>
+                <path d="M198 39 l4 9 l-10 -9 z" fill="#2f6bff"/>
+                <path d="M177 27 l6 6 l12 -12" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </svg>
+          </div>
+          <span class="cfj-num">01</span>
+          <h3 class="cfj-title"></h3>
+          <p class="cfj-desc"></p>
+        </div>
+      </div>
+
+      <div class="cfj-arrow cfj-a1" aria-hidden="true">
+        <svg viewBox="0 0 80 40"><path class="cfj-arrow-line" d="M4 26 C 24 4, 52 4, 70 22"/><path class="cfj-arrow-head" d="M62 22 l9 1 l-2 -9"/></svg>
+      </div>
+
+      <div class="cfj-step cfj-s2">
+        <div class="cfj-bubble">
+          <div class="cfj-scene" aria-hidden="true">
+            <svg viewBox="0 0 240 150" class="cfj-svg">
+              <ellipse cx="120" cy="138" rx="96" ry="6" fill="rgba(96,165,250,.12)"/>
+              <rect x="22" y="62" width="74" height="48" rx="6" fill="#1b2f86" stroke="#9fb6ff" stroke-width="2.5"/>
+              <path d="M14 116 h90 l-6 8 h-78 z" fill="#9fb6ff"/>
+              <g class="cfj-gear">
+                <circle cx="59" cy="86" r="11" fill="none" stroke="#60a5fa" stroke-width="5" stroke-dasharray="5 3.6"/>
+                <circle cx="59" cy="86" r="5" fill="#60a5fa"/>
+              </g>
+              <path class="cfj-route" d="M100 96 C 130 40, 170 36, 196 74" fill="none" stroke="rgba(159,182,255,.55)" stroke-width="2.5" stroke-dasharray="4 6" stroke-linecap="round" stroke-linejoin="round"/>
+              <g class="cfj-box">
+                <rect x="-11" y="-10" width="22" height="20" rx="3" fill="#fff"/>
+                <path d="M-11 -3 h22 M0 -10 v7" stroke="#2f6bff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g class="cfj-pin">
+                <path d="M200 106 c-14 -16 -20 -24 -20 -34 a20 20 0 0 1 40 0 c0 10 -6 18 -20 34 z" fill="#2f6bff"/>
+                <circle cx="200" cy="72" r="7" fill="#fff"/>
+              </g>
+              <ellipse class="cfj-pin-shadow" cx="200" cy="124" rx="12" ry="3" fill="rgba(96,165,250,.35)"/>
+            </svg>
+          </div>
+          <span class="cfj-num">02</span>
+          <h3 class="cfj-title"></h3>
+          <p class="cfj-desc"></p>
+        </div>
+      </div>
+
+      <div class="cfj-arrow cfj-a2" aria-hidden="true">
+        <svg viewBox="0 0 80 40"><path class="cfj-arrow-line" d="M4 26 C 24 4, 52 4, 70 22"/><path class="cfj-arrow-head" d="M62 22 l9 1 l-2 -9"/></svg>
+      </div>
+
+      <div class="cfj-step cfj-s3">
+        <div class="cfj-bubble">
+          <div class="cfj-scene cfj-cycle" aria-hidden="true">
+            <div class="cfj-ring">
+              <span class="cfj-node" style="--a:0deg"><i class="ti ti-user-plus"></i></span>
+              <span class="cfj-node" style="--a:72deg"><i class="ti ti-headset"></i></span>
+              <span class="cfj-node" style="--a:144deg"><i class="ti ti-building-warehouse"></i></span>
+              <span class="cfj-node" style="--a:216deg"><i class="ti ti-shield-lock"></i></span>
+              <span class="cfj-node" style="--a:288deg"><i class="ti ti-recycle"></i></span>
+            </div>
+            <span class="cfj-core"><i class="ti ti-refresh"></i></span>
+          </div>
+          <span class="cfj-num">03</span>
+          <h3 class="cfj-title"></h3>
+          <p class="cfj-desc"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cf-steps" id="cfSteps"></div>
+
+    <div class="cf-cta-wrap">
+      <a class="cf-cta-btn" id="cfCta" href="https://wa.me/5511973454535" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i> <span data-t="navContact">Falar com especialista</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- DEPOIMENTOS -->
+<div class="sim-block sim-navy" id="depoimentos">
+  <div class="section">
+    <p class="eyebrow" style="color:var(--blue-light)" data-t="reviewsEyebrow">O que dizem nossos clientes</p>
+    <h2 class="section-title" style="color:#fff" data-t="reviewsTitle">5.0 ★ no Google, +330 avaliações</h2>
+    <div class="reviews-rating">
+      <span class="reviews-google"><span class="g-blue">G</span><span class="g-red">o</span><span class="g-yellow">o</span><span class="g-blue">g</span><span class="g-green">l</span><span class="g-red">e</span></span>
+      <span class="reviews-score">5,0</span>
+      <span class="reviews-stars-top"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></span>
+      <span class="reviews-count" data-t="reviewsCount">+330 avaliações</span>
+    </div>
+
+    <div class="reviews-marquee">
+    <div class="reviews-grid" id="reviewsTrack">
+      <!-- Trechos de avaliações reais da aiCare no Google (5 estrelas), nome abreviado. Ficam em português em todos os idiomas. -->
+      <div class="review-card reveal" data-audience="emp">
+        <div class="review-top"><span class="review-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></span><i class="ti ti-brand-google review-g"></i></div>
+        <p class="review-text">“Eu nunca vi um atendimento tão excelente quanto o da aiCare”</p>
+        <div class="review-author"><div class="review-avatar" style="background:#185FA5">A</div><div class="review-meta"><div class="review-name">Ana L.</div><div class="review-date" data-t="reviewsSource">Avaliação no Google</div></div></div>
+      </div>
+      <div class="review-card reveal" data-audience="emp">
+        <div class="review-top"><span class="review-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></span><i class="ti ti-brand-google review-g"></i></div>
+        <p class="review-text">“O ambiente é muito agradável e acolhedor.”</p>
+        <div class="review-author"><div class="review-avatar" style="background:#0d1f6e">B</div><div class="review-meta"><div class="review-name">Binha A.</div><div class="review-date" data-t="reviewsSource">Avaliação no Google</div></div></div>
+      </div>
+      <div class="review-card reveal" data-audience="emp">
+        <div class="review-top"><span class="review-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></span><i class="ti ti-brand-google review-g"></i></div>
+        <p class="review-text">“Super recomendo meninas super atenciosas Evelyn e Ana luiza recepção maravilhosa.”</p>
+        <div class="review-author"><div class="review-avatar" style="background:#185FA5">R</div><div class="review-meta"><div class="review-name">Rosane S.</div><div class="review-date" data-t="reviewsSource">Avaliação no Google</div></div></div>
+      </div>
+      <div class="review-card reveal" data-audience="emp">
+        <div class="review-top"><span class="review-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></span><i class="ti ti-brand-google review-g"></i></div>
+        <p class="review-text">“Atendimento humanizado, esclarecedor e que nos traz segurança.”</p>
+        <div class="review-author"><div class="review-avatar" style="background:#0d1f6e">J</div><div class="review-meta"><div class="review-name">Junior T.</div><div class="review-date" data-t="reviewsSource">Avaliação no Google</div></div></div>
+      </div>
+      <div class="review-card reveal" data-audience="emp">
+        <div class="review-top"><span class="review-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></span><i class="ti ti-brand-google review-g"></i></div>
+        <p class="review-text">“Atendimento excelente, espaço confortável…”</p>
+        <div class="review-author"><div class="review-avatar" style="background:#185FA5">L</div><div class="review-meta"><div class="review-name">Leonardo S.</div><div class="review-date" data-t="reviewsSource">Avaliação no Google</div></div></div>
+      </div>
+      <div class="review-card reveal" data-audience="emp">
+        <div class="review-top"><span class="review-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></span><i class="ti ti-brand-google review-g"></i></div>
+        <p class="review-text">“Evelyn, umas das melhores vendedoras que já conheci. Atenciosa, inteligente, proativa.”</p>
+        <div class="review-author"><div class="review-avatar" style="background:#0d1f6e">N</div><div class="review-meta"><div class="review-name">Nadine G.</div><div class="review-date" data-t="reviewsSource">Avaliação no Google</div></div></div>
+      </div>
+      <div class="review-card reveal" data-audience="emp">
+        <div class="review-top"><span class="review-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></span><i class="ti ti-brand-google review-g"></i></div>
+        <p class="review-text">“Fui muito bem acolhida, com muita atenção, cuidado e profissionalismo.”</p>
+        <div class="review-author"><div class="review-avatar" style="background:#185FA5">A</div><div class="review-meta"><div class="review-name">Ana N.</div><div class="review-date" data-t="reviewsSource">Avaliação no Google</div></div></div>
+      </div>
+      <div class="review-card reveal" data-audience="emp">
+        <div class="review-top"><span class="review-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></span><i class="ti ti-brand-google review-g"></i></div>
+        <p class="review-text">“Quero elogiar o atendimento sensacional da Laís, que foi extremamente atenciosa comigo”</p>
+        <div class="review-author"><div class="review-avatar" style="background:#0d1f6e">M</div><div class="review-meta"><div class="review-name">Marilynn B.</div><div class="review-date" data-t="reviewsSource">Avaliação no Google</div></div></div>
+      </div>
+      <div class="review-card reveal" data-audience="emp">
+        <div class="review-top"><span class="review-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></span><i class="ti ti-brand-google review-g"></i></div>
+        <p class="review-text">“Todos os colaboradores são simplesmente atenciosos, muito educados, alegres, te passam total confiança.”</p>
+        <div class="review-author"><div class="review-avatar" style="background:#185FA5">K</div><div class="review-meta"><div class="review-name">Karina S.</div><div class="review-date" data-t="reviewsSource">Avaliação no Google</div></div></div>
+      </div>
+    </div>
+    </div>
+
+    <div class="reviews-cta-wrap">
+      <a class="reviews-cta" href="https://maps.google.com/?cid=6342076517963936959" target="_blank" rel="noopener"><i class="ti ti-brand-google"></i> <span data-t="reviewsCta">Ver todas as avaliações no Google</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="sim-block sim-light" id="faq">
+  <div class="section">
+    <p class="eyebrow" style="color:var(--blue)" id="faqEyebrow">Tire suas dúvidas</p>
+    <h2 class="section-title" id="faqTitle">Perguntas frequentes</h2>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</div>
+
+<!-- CTA FINAL + FOOTER -->
+<div class="sim-block sim-navy" id="contato" style="text-align:center">
+  <div class="section">
+    <p class="eyebrow" style="color:var(--blue-light)" id="ctaEyebrow">Pronto para começar?</p>
+    <h2 class="section-title" style="color:#fff;max-width:520px;margin:0 auto 24px" id="ctaTitle">Sua próxima experiência Apple está a uma mensagem de distância.</h2>
+    <a href="https://wa.me/5511973454535" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:var(--green-wa);color:#fff;font-weight:700;padding:14px 28px;border-radius:999px;font-size:14px;text-decoration:none"><i class="ti ti-brand-whatsapp"></i> <span id="ctaBtnText">Chamar no WhatsApp</span></a>
+    <!-- RODAPÉ: dados da empresa, contatos e redes (textos fixos em português; títulos e copyright traduzidos em js/v4-texts.js) -->
+    <footer class="rodape">
+      <div class="rodape-grade">
+        <div class="rodape-col">
+          <p class="rodape-titulo" data-t="footInst">Dados institucionais</p>
+          <p class="rodape-empresa">aiCare – Negócios &amp; Tecnologia Comercial Ltda.</p>
+          <p>CNPJ: 41.630.048/0001-60</p>
+          <p class="rodape-linha"><i class="ti ti-map-pin" aria-hidden="true"></i><span>Rua Domingos de Morais, 287 – Vila Mariana, São Paulo – SP, Brasil.<br>CEP: 04035-000</span></p>
+        </div>
+        <div class="rodape-col">
+          <p class="rodape-titulo" data-t="footContact">Canais de contato</p>
+          <a class="rodape-linha" href="tel:+551155754097"><i class="ti ti-phone" aria-hidden="true"></i><span>+55 (11) 5575-4097</span></a>
+          <a class="rodape-linha" href="https://wa.me/5511973454535" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i><span>+55 (11) 97345-4535</span></a>
+          <a class="rodape-linha" href="mailto:cotacao@aicaresp.com.br"><i class="ti ti-mail" aria-hidden="true"></i><span>cotacao@aicaresp.com.br</span></a>
+        </div>
+        <div class="rodape-col">
+          <p class="rodape-titulo" data-t="footSocial">Redes sociais</p>
+          <div class="rodape-redes">
+            <a href="https://www.instagram.com/aicaresp/" target="_blank" rel="noopener" aria-label="Instagram da aiCare"><i class="ti ti-brand-instagram" aria-hidden="true"></i></a>
+            <a href="https://www.linkedin.com/company/aicaresp/" target="_blank" rel="noopener" aria-label="LinkedIn da aiCare"><i class="ti ti-brand-linkedin" aria-hidden="true"></i></a>
+            <a href="https://wa.me/5511973454535" target="_blank" rel="noopener" aria-label="WhatsApp da aiCare"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+      <p class="rodape-legal"><a href="politica-de-privacidade.html" data-t="footPrivacy">Política de privacidade</a><span aria-hidden="true"> · </span><a href="termos-de-uso.html" data-t="footTerms">Termos de uso</a></p>
+      <p class="rodape-copy" data-t="footCopy">© 2026 aiCare – Negócios &amp; Tecnologia Comercial Ltda. Todos os direitos reservados.</p>
+    </footer>
+  </div>
+</div>
+
+<button class="form-float" id="formFloatBtn" type="button" aria-label="Enviar formulário" data-t-aria="formFloat">
+  <i class="ti ti-mail"></i>
+  <span class="form-float-tip" data-t="formFloat">Enviar formulário</span>
+</button>
+<a class="wa-float" href="https://wa.me/5511973454535?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20aiCare%20e%20gostaria%20de%20falar%20com%20o%20time%20comercial.%0A%0AMeu%20atendimento%20%C3%A9%20para%20(indique%20aqui)%3A%0A%F0%9F%8F%A2%20Empresa%0A%F0%9F%91%A4%20Pessoa%20F%C3%ADsica%0A" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="ti ti-brand-whatsapp"></i></a>
+
+<!-- Banner de novidades (captura de e-mail), em janela que trava o site até a pessoa fechar ou se inscrever. Só aparece com a planilha configurada em js/config.js. -->
+<dialog class="novidades" id="novidades" aria-labelledby="novidadesTitulo" tabindex="-1">
+  <button type="button" class="novidades-fechar" id="novidadesFechar" aria-label="Fechar" data-t-aria="newsClose"><i class="ti ti-x" aria-hidden="true"></i></button>
+  <span class="novidades-marca" aria-hidden="true"><span class="novidades-ponto"></span>aiCare<svg class="novidades-touca" viewBox="0 0 60 52" focusable="false"><path d="M7 40C9 24 19 9 35 6c11-2 20 5 21 16-5-5-11-5-14-1-3 5-2 12 1 19z" fill="#d42a3c"/><path d="M35 6c11-2 20 5 21 16-5-5-11-5-14-1-2-6-4-11-7-15z" fill="#a51e2e"/><path d="M14 30c4-9 10-16 18-20" stroke="#ff6b7a" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".55"/><rect x="2" y="35" width="48" height="13" rx="6.5" fill="#fff"/><rect x="4" y="42" width="44" height="5" rx="2.5" fill="#dfe6f2"/><circle cx="55" cy="24" r="6" fill="#fff"/><circle cx="56.5" cy="26" r="3" fill="#dfe6f2"/></svg></span>
+  <h2 class="novidades-titulo" id="novidadesTitulo" data-t="newsTitle">Novidades da aiCare no seu e-mail</h2>
+  <p class="novidades-texto" data-t="newsText">Soluções, conteúdos e lançamentos para simplificar a operação de TI da sua empresa.</p>
+  <form class="novidades-form" id="novidadesForm" novalidate>
+    <label class="novidades-rotulo" for="novidadesEmail" data-t="newsLabel">E-mail corporativo</label>
+    <div class="novidades-linha">
+      <input type="email" id="novidadesEmail" name="email" autocomplete="email" inputmode="email" placeholder="voce@empresa.com" data-t-ph="newsPh" required>
+      <button type="submit" id="novidadesEnviar"><span data-t="newsBtn">Quero receber</span></button>
+    </div>
+    <div hidden aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+    <p class="novidades-erro" id="novidadesErro" role="alert" hidden data-t="newsError">Não foi possível enviar agora. Tente de novo em instantes.</p>
+    <p class="novidades-aviso" data-t-html="newsConsentHtml">Ao se inscrever, você concorda em receber e-mails da aiCare e com a nossa <a href="politica-de-privacidade.html">política de privacidade</a>. Dá para sair da lista quando quiser.</p>
+  </form>
+  <p class="novidades-feito" id="novidadesFeito" role="status"></p>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/v4-texts.js"></script>
+<script src="js/flags-scroll.js"></script>
+<script src="js/video-slot.js"></script>
+<script>document.querySelectorAll('video[data-src]').forEach(function(v){ window.aicareLazyVideo(v, function(){ v.src = v.dataset.src; }); });</script>
+<script src="js/main.js"></script>
+<script src="js/v4-carousels.js"></script>
+<script src="js/hero-notebook.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/v4-header.js"></script>
+<script src="js/contact-form.js"></script>
+<script src="js/novidades.js"></script>
+<script src="js/pf-v3-fx.js"></script>
+<script src="js/intro.js"></script>
+</body>
+</html>
