@@ -1789,10 +1789,6 @@ body.aud-emp #panel-emp .emp-svc-head .emp-differentials-title{ color:rgba(255,2
 .pf-svc-stage .svc-3d .emp-svc-body{ position:relative; z-index:3; overflow:visible !important; }
 .pf-svc-stage .svc-3d .emp-svc-card .emp-svc-icon{ z-index:4; }
 
-/* Botões flutuantes acima do selo "Powered by Netlify" (canto inferior direito, ~64px de altura) */
-.wa-float{ bottom:88px; }
-.form-float{ bottom:158px; }
-@media (max-width:640px){ .wa-float{ bottom:80px; } .form-float{ bottom:142px; } }
 
 /* ===== pf-v2.css ===== */
 /* ============================================================
