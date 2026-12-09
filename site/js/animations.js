@@ -173,6 +173,8 @@
      7. CONTADORES ao entrar na tela (data-count)
      ============================================================ */
   const counters = $$('[data-count]');
+  // O HTML traz o número final (para buscadores sem JavaScript); a animação começa do zero, como antes.
+  counters.forEach(el => { el.textContent = '0'; });
   function runCounters(){
     const trigger = window.innerHeight * 0.85;
     for (let i=counters.length-1; i>=0; i--){
