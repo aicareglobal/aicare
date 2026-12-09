@@ -56,6 +56,56 @@
   }
   window.aicareLazyVideo = lazyVideo;
 
+  // Carrossel de serviços: antes, os 6 vídeos baixavam juntos e disputavam a conexão.
+  // Agora baixa primeiro o do card da frente, depois os vizinhos, um de cada vez.
+  const filas = new WeakMap();
+  function filaCarrossel(track, slot, v, src) {
+    let f = filas.get(track);
+    if (!f) {
+      f = { itens: [], perto: false, visivel: false, baixando: null };
+      filas.set(track, f);
+      const tocar = (x) => { const p = x.play(); if (p && p.catch) p.catch(() => {}); };
+      const ordem = () => {
+        const cards = Array.from(track.querySelectorAll('.emp-svc-card'));
+        const n = cards.length, a = Math.max(0, cards.findIndex(c => c.classList.contains('is-active')));
+        const dist = (it) => { const i = cards.indexOf(it.slot.closest('.emp-svc-card')); const d = Math.abs(i - a); return Math.min(d, n - d); };
+        return f.itens.filter(it => !it.pedido).sort((x, y) => dist(x) - dist(y));
+      };
+      f.proximo = () => {
+        if (!f.perto || f.baixando) return;
+        const it = ordem()[0];
+        if (!it) return;
+        it.pedido = true; f.baixando = it;
+        let feito = false;
+        const fim = () => { if (feito) return; feito = true; f.baixando = null; if (f.visivel) tocar(it.v); f.proximo(); };
+        it.v.preload = 'auto';
+        it.v.addEventListener('canplaythrough', fim, { once: true });
+        it.v.addEventListener('error', fim, { once: true });
+        setTimeout(fim, 6000); // conexão muito lenta: não trava a fila
+        it.v.src = it.src;
+        if (f.visivel) tocar(it.v);
+      };
+      const ok = 'IntersectionObserver' in window;
+      if (ok) {
+        // começa a baixar um pouco antes de a seção aparecer
+        new IntersectionObserver((e) => { if (e[0].isIntersecting && !f.perto) { f.perto = true; f.proximo(); } }, { rootMargin: '600px 0px' }).observe(track);
+        // toca só com a seção na tela; pausa fora dela
+        new IntersectionObserver((e) => {
+          f.visivel = e[0].isIntersecting;
+          f.itens.forEach(it => { if (!it.pedido) return; f.visivel ? tocar(it.v) : it.v.pause(); });
+        }).observe(track);
+        // se a pessoa pula para um card que ainda não baixou, ele passa na frente
+        new MutationObserver(() => {
+          const ativo = track.querySelector('.emp-svc-card.is-active');
+          const it = ativo && f.itens.find(x => x.slot.closest('.emp-svc-card') === ativo);
+          if (it && !it.pedido && f.perto) { it.pedido = true; it.v.preload = 'auto'; it.v.src = it.src; if (f.visivel) tocar(it.v); }
+        }).observe(track, { attributes: true, subtree: true, attributeFilter: ['class'] });
+      } else { f.perto = f.visivel = true; }
+    }
+    f.itens.push({ slot, v, src });
+    if (f.perto) f.proximo();
+  }
+
   class VideoSlot extends HTMLElement {
     connectedCallback() {
       if (this._built) return;
@@ -139,8 +189,13 @@
       Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'none' });
       v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
       Object.assign(v.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', objectFit: 'cover', background: '#0a1024' });
+      // capa (primeiro quadro do vídeo): aparece na hora, no lugar da caixa escura
+      if (this.getAttribute('poster')) v.poster = this.getAttribute('poster');
       this.appendChild(v);
       const src = this.getAttribute('src');
+      // vídeos do carrossel de serviços: entram na fila (um de cada vez, o da frente primeiro)
+      const track = this.closest('.emp-svc-track');
+      if (track) return filaCarrossel(track, this, v, src);
       lazyVideo(v, () => { v.src = src; });
     }
 
