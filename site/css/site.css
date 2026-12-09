@@ -2235,3 +2235,7 @@ html.novidades-travado{overflow:hidden;scrollbar-gutter:stable}
 /* Texto da primeira tela: sobe com o mesmo movimento, mas já começa visível (opacidade 0 atrasa a medida de velocidade do Google) */
 @keyframes heroSobe{from{opacity:.12;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
 .hero-col-text{ animation-name:heroSobe; }
+
+/* SEO: títulos das seções B2B viraram h2/h3. Zera só o estilo padrão do navegador
+   (especificidade zero), sem mexer no que as classes já definem: o visual fica igual. */
+:where(h2.emp-differentials-title, h3.emp-svc-title, h3.diff-title){ margin:0; font-size:inherit; font-weight:inherit; line-height:inherit; }
