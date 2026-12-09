@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://aicare.global/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://aicare.global/politica-de-privacidade.html</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://aicare.global/termos-de-uso.html</loc><lastmod>2026-12-08</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://aicare.global/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <image:image><image:loc>https://aicare.global/assets/imagens/geral/compartilhar-v2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://aicare.global/assets/imagens/quem-somos/representantes-globais.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aicare.global/politica-de-privacidade.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://aicare.global/termos-de-uso.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
 </urlset>
