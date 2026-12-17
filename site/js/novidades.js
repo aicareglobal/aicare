@@ -1,7 +1,8 @@
 /* ============================================================
    aiCare — banner "Novidades da aiCare no seu e-mail"
    • Aparece quando a pessoa rola um quarto da página ou depois de
-     8 segundos no site (nunca durante a abertura da logo).
+     8 segundos no site (nunca durante a abertura da logo). Se o aviso de
+     cookies ainda não foi respondido, espera a resposta e aparece 5 s depois.
    • Abre como janela (<dialog> com showModal): enquanto estiver aberto, o resto
      do site não recebe clique nem Tab e a página não rola. Libera quando a pessoa
      fecha (X ou Esc) ou se inscreve.
@@ -46,10 +47,14 @@
   const aberto = () => box.hasAttribute('open');
   // trava a rolagem da página por baixo da janela (cliques e Tab o próprio showModal já bloqueia)
   const travar = (sim) => raiz.classList.toggle('novidades-travado', sim);
-  let mostrado = false;
+  let mostrado = false, esperaCookies = false;
+  // respondeu o aviso de cookies: o banner aparece uns segundos depois, se já era a hora dele
+  document.addEventListener('aicare-cookies', () => { if (esperaCookies) setTimeout(mostrar, 5000); });
   function mostrar(){
     if (mostrado) return;
     if (raiz.classList.contains('intro-on')){ setTimeout(mostrar, 800); return; }
+    // um aviso por vez: se o de cookies ainda não foi respondido, espera a resposta
+    if (window.aicareCookiesPendente && window.aicareCookiesPendente()){ esperaCookies = true; return; }
     mostrado = true;
     window.removeEventListener('scroll', aoRolar);
     if (MODAL) box.showModal(); else box.setAttribute('open', '');

@@ -14,7 +14,9 @@
   const CHAVE = 'aicare_cookies';
   const VALIDADE = 365 * 864e5;
   const ler = () => { try { const v = JSON.parse(localStorage.getItem(CHAVE) || 'null'); return v && Date.now() - v.t < VALIDADE ? v.s : null; } catch(e){ return null; } };
-  const guardar = (s) => { try { localStorage.setItem(CHAVE, JSON.stringify({ s, t: Date.now() })); } catch(e){} };
+  const guardar = (s) => { try { localStorage.setItem(CHAVE, JSON.stringify({ s, t: Date.now() })); } catch(e){} document.dispatchEvent(new CustomEvent('aicare-cookies', { detail: s })); };
+  // o banner de novidades espera enquanto este aviso não foi respondido
+  window.aicareCookiesPendente = () => !ler();
   const T = (k, p) => { try { const v = L().ui[k]; return v != null ? v : p; } catch(e){ return p; } };
 
   /* ---------- Google ---------- */
