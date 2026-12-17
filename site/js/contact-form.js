@@ -104,6 +104,7 @@
     status.className = 'emp-form-status';
 
     submitLead(v).then(() => {
+      if (window.aicareEvento) window.aicareEvento('generate_lead', { method: 'formulario_contato' });
       showStatus('success', T('formSuccess', 'Recebemos suas informações. Nossa equipe entrará em contato em breve.'));
       form.reset();
     }).catch(() => {

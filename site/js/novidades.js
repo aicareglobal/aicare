@@ -109,6 +109,7 @@
     textoBotao.textContent = T('newsSending', 'Enviando...');
     enviar(email).then(() => {
       guardar('inscrito');
+      if (!DEMO && window.aicareEvento) window.aicareEvento('generate_lead', { method: 'novidades' });
       const msg = document.createElement('span');
       msg.textContent = T('newsDone', 'Pronto! As novidades vão chegar em {email}.').replace('{email}', email);
       feito.replaceChildren(Object.assign(document.createElement('i'), { className: 'ti ti-circle-check' }), msg);
